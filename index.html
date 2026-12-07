@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Echchbani | Sécurité Informatique & Réseaux</title>
+<meta name="description" content="Portfolio de Mohamed Echchbani, étudiant en Bachelor Sécurité Informatique & Réseaux, futur pentester et Red Teamer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { obs: '#0a0e17', panel: '#0f1524', line: '#1c2740', em: '#10b981', cy: '#06b6d4' },
+    fontFamily: { mono: ['JetBrains Mono', 'monospace'], sans: ['Inter', 'sans-serif'] }
+  } } }
+</script>
+<style>
+  html { scroll-padding-top: 5rem; }
+  /* Lenis */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  [data-count] { font-variant-numeric: tabular-nums; }
+  /* Rayons de lumière (hero) */
+  #rays { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.85;
+    -webkit-mask-image:linear-gradient(#000 55%, transparent); mask-image:linear-gradient(#000 55%, transparent); }
+  /* Star Border (bouton principal) */
+  .star-border { position:relative; display:inline-block; overflow:hidden; border-radius:6px; padding:2px 0; }
+  .star-b, .star-t { position:absolute; width:300%; height:50%; border-radius:50%; opacity:.8; z-index:0;
+    background: radial-gradient(circle, #06b6d4, transparent 10%); }
+  .star-b { right:-250%; bottom:-11px; animation: star-b 6s linear infinite alternate; }
+  .star-t { left:-250%; top:-10px; animation: star-t 6s linear infinite alternate; }
+  @keyframes star-b { 0% { transform:translate(0,0); opacity:1; } 100% { transform:translate(-100%,0); opacity:0; } }
+  @keyframes star-t { 0% { transform:translate(0,0); opacity:1; } 100% { transform:translate(100%,0); opacity:0; } }
+  body { background: #0a0e17; color: #cbd5e1; }
+  /* Grille subtile en arrière-plan */
+  .grid-bg { background-image: linear-gradient(#1c274033 1px, transparent 1px), linear-gradient(90deg, #1c274033 1px, transparent 1px); background-size: 44px 44px; }
+  .glass { background: rgba(10,14,23,.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .card { transition: border-color .2s, box-shadow .2s; }
+  .card:hover { border-color: #10b98180; box-shadow: 0 0 28px -8px #10b98166; }
+  .cursor { display:inline-block; width:.6ch; background:#10b981; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .tl-dot { box-shadow: 0 0 0 4px #0a0e17, 0 0 0 5px #10b981; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #06b6d4; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .star-b, .star-t { display: none; } .cursor { animation: none; } * { transition: none !important; } }
+</style>
+</head>
+<body class="font-sans antialiased">
+
+<!-- ============ NAVBAR ============ -->
+<header class="glass fixed top-0 inset-x-0 z-50 border-b border-line">
+  <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between" aria-label="Navigation principale">
+    <a href="#accueil" class="font-mono font-bold text-white">m.echchbani<span class="text-em">_</span></a>
+    <ul class="hidden md:flex items-center gap-7 text-sm">
+      <li><a class="hover:text-em transition-colors" href="#apropos">À propos</a></li>
+      <li><a class="hover:text-em transition-colors" href="#competences">Compétences</a></li>
+      <li><a class="hover:text-em transition-colors" href="#projets">Projets</a></li>
+      <li><a class="hover:text-em transition-colors" href="#experiences">Expériences</a></li>
+      <li><a class="hover:text-em transition-colors" href="#contact">Contact</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <a href="cv_ECHCHBANI.pdf" class="hidden sm:inline-block text-sm font-semibold px-4 py-2 rounded-md bg-em text-obs hover:bg-emerald-400 transition-colors">Télécharger CV</a>
+      <button id="menuBtn" class="md:hidden p-2 text-white" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-line px-5 py-4 space-y-3 text-sm">
+    <a class="block" href="#apropos">À propos</a><a class="block" href="#competences">Compétences</a>
+    <a class="block" href="#projets">Projets</a><a class="block" href="#experiences">Expériences</a>
+    <a class="block" href="#contact">Contact</a>
+    <a href="#" class="inline-block font-semibold px-4 py-2 rounded-md bg-em text-obs">Télécharger CV</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section id="accueil" class="grid-bg pt-36 pb-24 relative overflow-hidden">
+  <canvas id="rays" aria-hidden="true"></canvas>
+  <div class="max-w-6xl mx-auto px-5 relative z-10">
+    <p class="inline-block font-mono text-sm px-3 py-1.5 rounded border border-line bg-panel text-em mb-8">
+      <span id="typed"></span><span class="cursor">&nbsp;</span>
+    </p>
+    <h1 id="heroTitle" class="text-4xl sm:text-6xl font-bold text-white tracking-tight">Mohamed Echchbani</h1>
+    <p class="mt-4 text-lg sm:text-xl text-cy font-mono max-w-3xl">Étudiant en Bachelor Sécurité Informatique &amp; Réseaux | Futur Pentester &amp; Red Teamer</p>
+    <p class="mt-6 max-w-2xl leading-relaxed text-slate-400">Passionné par la cybersécurité offensive, l'administration réseau et la détection d'intrusions. Actuellement en Bachelor Sécurité Informatique et Réseaux (ESTG), je conçois des architectures résilientes et j'explore les techniques de pentesting pour renforcer la sécurité des systèmes d'information.</p>
+    <div class="mt-9 flex flex-wrap items-center gap-4">
+      <span class="star-border"><span class="star-b" aria-hidden="true"></span><span class="star-t" aria-hidden="true"></span><a href="#projets" class="relative z-10 block px-6 py-3 rounded-md bg-em text-obs font-semibold hover:bg-emerald-400 transition-colors">Voir mes projets</a></span>
+      <a href="#contact" class="px-6 py-3 rounded-md border border-line text-white hover:border-em hover:text-em transition-colors">Me contacter</a>
+    </div>
+    <ul class="mt-10 flex flex-wrap gap-6 font-mono text-sm">
+      <li><a href="https://github.com/3H21N9" target="_blank">GitHub</a></li>
+      <li><a href="www.linkedin.com/in/mohamed-echchbani" target="_blank">LinkedIn</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ À PROPOS ============ -->
+<section id="apropos" class="py-20 border-t border-line">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-3 gap-10">
+    <h2 class="text-3xl font-bold text-white">À propos</h2>
+    <div class="md:col-span-2 space-y-4 text-slate-400 leading-relaxed">
+      <p>Basé à Guelmim (Maroc), je me forme à la sécurité des systèmes et des réseaux : du câblage et du routage jusqu'à la supervision et l'analyse des alertes.</p>
+      <p>Mon objectif : poursuivre en Master en France et rejoindre une équipe offensive (pentest, Red Team) après avoir consolidé mes bases en défense réseau et en détection.</p>
+      <p class="font-mono text-sm text-em">Localisation : Guelmim, Maroc · Langues : français, arabe</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPÉTENCES ============ -->
+<section id="competences" class="py-20 border-t border-line bg-panel/40">
+  <div class="max-w-6xl mx-auto px-5">
+    <h2 class="text-3xl font-bold text-white mb-10">Compétences techniques</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="card rounded-xl border border-line bg-panel p-6">
+        <svg class="text-em mb-4" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3 class="font-semibold text-white mb-3">Cybersécurité : défense et offense</h3>
+        <ul class="space-y-1.5 text-sm text-slate-400 font-mono">
+          <li>Nmap</li><li>Suricata (IDS)</li><li>ELK Stack (Elasticsearch, Logstash, Kibana)</li>
+          <li>Analyse de logs</li><li>Sécurisation L2/L3 (ACLs, Port Security, SSH)</li><li>CTF &amp; bases du pentesting</li>
+        </ul>
+      </article>
+      <article class="card rounded-xl border border-line bg-panel p-6">
+        <svg class="text-cy mb-4" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6 17M12 11.5L18 17"/></svg>
+        <h3 class="font-semibold text-white mb-3">Réseaux &amp; infrastructure</h3>
+        <ul class="space-y-1.5 text-sm text-slate-400 font-mono">
+          <li>Routage avancé (OSPF, eBGP)</li><li>Switching (VLAN, Inter-VLAN, STP)</li><li>NAT</li>
+          <li>Cisco Packet Tracer</li><li>Déploiement Wi-Fi &amp; vidéosurveillance IP</li>
+        </ul>
+      </article>
+      <article class="card rounded-xl border border-line bg-panel p-6">
+        <svg class="text-em mb-4" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M13 15h4"/></svg>
+        <h3 class="font-semibold text-white mb-3">Systèmes &amp; développement</h3>
+        <ul class="space-y-1.5 text-sm text-slate-400 font-mono">
+          <li>Linux (Ubuntu Server &amp; Desktop)</li><li>Virtualisation (VirtualBox)</li>
+          <li>Python (Flask, API REST)</li><li>Supervision NOC (Zabbix)</li><li>LaTeX</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJETS ============ -->
+<section id="projets" class="py-20 border-t border-line">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+      <h2 class="text-3xl font-bold text-white">Projets techniques</h2>
+      <div class="flex gap-2 font-mono text-sm" role="group" aria-label="Filtrer les projets">
+        <button class="filter px-3 py-1.5 rounded border border-em text-em" data-f="all" aria-pressed="true">Tous</button>
+        <button class="filter px-3 py-1.5 rounded border border-line hover:border-em" data-f="cyber" aria-pressed="false">Cybersécurité</button>
+        <button class="filter px-3 py-1.5 rounded border border-line hover:border-em" data-f="reseau" aria-pressed="false">Réseaux</button>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6" id="projGrid"></div>
+  </div>
+</section>
+
+<!-- ============ EXPÉRIENCES ============ -->
+<section id="experiences" class="py-20 border-t border-line bg-panel/40">
+  <div class="max-w-4xl mx-auto px-5">
+    <h2 class="text-3xl font-bold text-white mb-12">Parcours &amp; expériences</h2>
+    <ol class="relative border-l border-line ml-3 space-y-10">
+      <li class="pl-8 relative"><span class="tl-dot absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-em"></span>
+        <p class="font-mono text-sm text-em">2026 – 2027</p><h3 class="text-white font-semibold">Bachelor Sécurité Informatique et Réseaux (DTB-SIR)</h3>
+        <p class="text-slate-400 text-sm mt-1">École Supérieure de Technologie de Guelmim (ESTG)</p></li>
+      <li class="pl-8 relative"><span class="tl-dot absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-em"></span>
+        <p class="font-mono text-sm text-em">2026</p><h3 class="text-white font-semibold">Stagiaire Réseaux &amp; Sécurité (stage de fin d'études)</h3>
+        <p class="text-slate-400 text-sm mt-1">Société OGOGTECH : supervision Zabbix, développement d'un dashboard NOC, déploiement Wi-Fi et caméras IP.</p></li>
+      <li class="pl-8 relative"><span class="tl-dot absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-em"></span>
+        <p class="font-mono text-sm text-em">2026</p><h3 class="text-white font-semibold">Stagiaire Administration Réseaux &amp; Sécurité</h3>
+        <p class="text-slate-400 text-sm mt-1">Direction Provinciale : administration réseau et sécurité des systèmes d'information.</p></li>
+      <li class="pl-8 relative"><span class="tl-dot absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-em"></span>
+        <p class="font-mono text-sm text-em">2024 – 2026</p><h3 class="text-white font-semibold">DUT Réseaux Informatiques et Sécurité</h3>
+        <p class="text-slate-400 text-sm mt-1">École Supérieure de Technologie de Guelmim (ESTG)</p></li>
+      <li class="pl-8 relative"><span class="tl-dot absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-cy"></span>
+        <p class="font-mono text-sm text-cy">2025</p><h3 class="text-white font-semibold">Compétitions CTF (Capture The Flag)</h3>
+        <p class="text-slate-400 text-sm mt-1">Participation aux événements CyberDune : CTF Bootcamp et session NMAP.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="py-20 border-t border-line">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12">
+    <div>
+      <h2 class="text-3xl font-bold text-white mb-4">Contact</h2>
+      <p class="text-slate-400 mb-6">Une opportunité de stage, d'alternance ou une question sur un projet ? Écrivez-moi.</p>
+      <p class="font-mono text-sm mb-2 flex items-center gap-3 flex-wrap">
+        <span class="text-white">mohamedchbani2004@email.com</span>
+        <button id="copyBtn" class="px-3 py-1 rounded border border-line hover:border-em hover:text-em text-xs transition-colors">Copier l'e-mail</button>
+      </p>
+      <p class="font-mono text-sm text-slate-400">Guelmim, Maroc</p>
+    </div>
+    <form id="contactForm" class="space-y-4" novalidate>
+      <div><label for="name" class="block text-sm mb-1 text-white">Nom</label>
+        <input id="name" required class="w-full rounded-md bg-panel border border-line px-3 py-2.5 text-white"></div>
+      <div><label for="email" class="block text-sm mb-1 text-white">E-mail</label>
+        <input id="email" type="email" required class="w-full rounded-md bg-panel border border-line px-3 py-2.5 text-white"></div>
+      <div><label for="msg" class="block text-sm mb-1 text-white">Message</label>
+        <textarea id="msg" rows="5" required class="w-full rounded-md bg-panel border border-line px-3 py-2.5 text-white"></textarea></div>
+      <p id="formErr" class="text-sm text-red-400 hidden" role="alert">Renseignez un nom, un e-mail valide et un message.</p>
+      <button class="px-6 py-3 rounded-md bg-em text-obs font-semibold hover:bg-emerald-400 transition-colors">Envoyer le message</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-line py-8 text-center text-sm text-slate-500 font-mono">
+  © <span id="year"></span> Mohamed Echchbani · Guelmim, Maroc
+</footer>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-md bg-panel border border-em text-em font-mono text-sm opacity-0 pointer-events-none transition-opacity" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+  /* ---------- Menu mobile ---------- */
+  const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    const open = menu.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
+
+  /* ---------- Animation de saisie terminal (une seule fois) ---------- */
+  const cmd = 'root@mohamed:~# ./init_portfolio.sh', out = document.getElementById('typed');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) out.textContent = cmd;
+  else { let i = 0; (function t(){ out.textContent = cmd.slice(0, ++i); if (i < cmd.length) setTimeout(t, 55); })(); }
+
+  /* ---------- Projets + filtres ---------- */
+  const projects = [
+    { cat: 'cyber reseau', title: 'Dashboard de supervision NOC & infrastructure réseau (stage SFE)',
+      desc: "Déploiement d'une infrastructure Wi-Fi et d'un système de vidéosurveillance IP (sites CTM et Collège Wadnon), couplé au développement d'une interface web NOC sur mesure connectée à l'API JSON-RPC de Zabbix 7.0.",
+      tags: ['Python','Flask','Zabbix API','MariaDB','Wi-Fi','Bootstrap'] },
+    { cat: 'cyber', title: "Pipeline de détection d'intrusions (IDS) & SIEM",
+      desc: "Mise en place d'une architecture de surveillance sécurité sous Ubuntu 22.04 intégrant la sonde IDS Suricata avec la stack ELK pour la collecte, l'indexation et la visualisation temps réel des alertes.",
+      tags: ['Suricata','ELK Stack','Ubuntu Server','SIEM','Log Analysis'] },
+    { cat: 'reseau', title: 'Architecture opérateur multi-AS & haute disponibilité',
+      desc: "Conception et simulation d'un backbone opérateur complexe interconnectant <span data-count='4'>4</span> systèmes autonomes (AS) avec routage interne OSPF, transit inter-domaine eBGP, redistribution de routes et tests de basculement (failover).",
+      tags: ['eBGP','OSPF','Cisco Packet Tracer','Redistribution','Failover'] },
+    { cat: 'cyber reseau', title: "Architecture réseau d'entreprise sécurisée",
+      desc: "Segmentation réseau par VLANs, routage Inter-VLAN, filtrage strict du trafic via ACLs étendues, translation d'adresses NAT, sécurisation des accès administrateurs via SSH et protection contre le MAC flooding (Port Security).",
+      tags: ['VLAN','ACLs','Port Security','SSH','NAT'] }
+  ];
+  const grid = document.getElementById('projGrid');
+  grid.innerHTML = projects.map((p, i) => `
+    <article class="card rounded-xl border border-line bg-panel p-6 flex flex-col" data-cat="${p.cat}">
+      <h3 class="text-white font-semibold mb-3">${p.title}</h3>
+      <p class="text-sm text-slate-400 leading-relaxed mb-4">${p.desc}</p>
+      <ul class="mt-auto flex flex-wrap gap-2">${p.tags.map(t => `<li class="font-mono text-xs px-2 py-1 rounded bg-obs border border-line text-cy">${t}</li>`).join('')}</ul>
+    </article>`).join('');
+  document.querySelectorAll('.filter').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(b => {
+      const on = b === btn;
+      b.setAttribute('aria-pressed', on);
+      b.className = 'filter px-3 py-1.5 rounded border ' + (on ? 'border-em text-em' : 'border-line hover:border-em');
+    });
+    grid.querySelectorAll('article').forEach(c => {
+      c.classList.toggle('hidden', btn.dataset.f !== 'all' && !c.dataset.cat.includes(btn.dataset.f));
+    });
+  }));
+
+  /* ---------- Toast ---------- */
+  const toast = document.getElementById('toast');
+  function showToast(msg) {
+    toast.textContent = msg; toast.style.opacity = 1;
+    clearTimeout(showToast.t); showToast.t = setTimeout(() => toast.style.opacity = 0, 2400);
+  }
+
+  /* ---------- Copier l'e-mail ---------- */
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    const mail = 'mohamed.echchbani@email.com';
+    try { await navigator.clipboard.writeText(mail); showToast('E-mail copié dans le presse-papiers'); }
+    catch { showToast('Copie impossible : sélectionnez l\'adresse manuellement'); }
+  });
+
+  /* ---------- Formulaire (front uniquement : ouvre le client mail) ---------- */
+  document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = name.value.trim(), m = email.value.trim(), t = msg.value.trim();
+    const ok = n && t && /^\S+@\S+\.\S+$/.test(m);
+    document.getElementById('formErr').classList.toggle('hidden', !!ok);
+    if (!ok) return;
+    location.href = `mailto:mohamed.echchbani@email.com?subject=${encodeURIComponent('Contact portfolio : ' + n)}&body=${encodeURIComponent(t + '\n\n' + m)}`;
+    showToast('Message prêt à envoyer dans votre client mail');
+    e.target.reset();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+<script>
+/* =====================================================================
+   Animations : GSAP + ScrollTrigger + Lenis, effets inspirés de React Bits
+   (BlurText, LightRays, StarBorder en CSS, CountUp) en JavaScript vanilla.
+   ===================================================================== */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ----- LightRays : rayons WebGL aux couleurs du site (émeraude / cyan) ----- */
+  function initRays() {
+    const c = document.getElementById('rays');
+    const gl = c.getContext('webgl', { premultipliedAlpha: true, alpha: true });
+    if (!gl) return;
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision mediump float;uniform vec2 r;uniform float t;
+      void main(){
+        vec2 uv = gl_FragCoord.xy / r;
+        vec2 p = vec2((uv.x - .5) * r.x / r.y, uv.y - 1.08);
+        float a = atan(p.x, -p.y), d = length(p);
+        float r1 = sin(a*16. + t*.35)*.5+.5, r2 = sin(a*29. - t*.23 + 1.7)*.5+.5, r3 = sin(a*7. + t*.15)*.5+.5;
+        float ray = pow(r1*.45 + r2*.35 + r3*.2, 3.);
+        float f = exp(-d*1.5) * smoothstep(1.15, .15, abs(a));
+        vec3 col = mix(vec3(.063,.725,.506), vec3(.024,.714,.831), smoothstep(-.9,.9,p.x)*.7);
+        float i = ray * f * .7;
+        gl_FragColor = vec4(col * i, i);
+      }`;
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const uR = gl.getUniformLocation(prog, 'r'), uT = gl.getUniformLocation(prog, 't');
+    let visible = true;
+    const draw = (ms) => {
+      const w = Math.max(2, Math.round(c.clientWidth * .5)), h = Math.max(2, Math.round(c.clientHeight * .5));
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+      gl.viewport(0, 0, w, h); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(uR, w, h); gl.uniform1f(uT, ms / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    if (reduce) { draw(2000); addEventListener('resize', () => draw(2000)); return; }  /* image fixe */
+    new IntersectionObserver(e => visible = e[0].isIntersecting).observe(c);
+    (function loop(ms) { if (visible) draw(ms); requestAnimationFrame(loop); })(0);
+  }
+  initRays();
+
+  if (reduce || !window.gsap || !window.ScrollTrigger || !window.Lenis) return;  /* contenu statique */
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ----- Lenis relié au ticker de GSAP ----- */
+  const lenis = new Lenis({ duration: 1.1 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    const el = document.querySelector(id); if (!el) return;
+    e.preventDefault(); lenis.scrollTo(el, { offset: -72 });
+  }));
+
+  /* ----- BlurText : titre du hero mot par mot ----- */
+  const h1 = document.getElementById('heroTitle'), label = h1.textContent.trim();
+  h1.setAttribute('aria-label', label);
+  h1.innerHTML = label.split(/\s+/).map(w => `<span aria-hidden="true" class="inline-block">${w}</span>`).join(' ');
+  gsap.fromTo(h1.children, { filter: 'blur(10px)', opacity: 0, y: -18 },
+    { filter: 'blur(0px)', opacity: 1, y: 0, duration: .9, stagger: .18, delay: .2, ease: 'power2.out', clearProps: 'filter,transform,opacity' });
+
+  /* ----- Apparition douce des sections au scroll ----- */
+  const sel = 'section:not(#accueil) h2, #apropos .space-y-4, #competences article, #projets article, #experiences li, #contact .grid > *';
+  gsap.set(sel, { opacity: 0, y: 24 });
+  ScrollTrigger.batch(sel, {
+    start: 'top 88%', once: true,
+    onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: .8, stagger: .1, ease: 'power2.out', clearProps: 'transform,opacity' })
+  });
+
+  /* ----- CountUp : les nombres déjà présents (années, nombre d'AS) ----- */
+  document.querySelectorAll('#experiences p.font-mono').forEach(p => {
+    p.innerHTML = p.textContent.replace(/\d{4}/g, '<span data-count="$&">$&</span>');
+  });
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const to = +el.dataset.count, o = { v: to > 1000 ? 2000 : 0 };
+    el.textContent = o.v;
+    ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () =>
+      gsap.to(o, { v: to, duration: 1.6, delay: .15, ease: 'power2.out', onUpdate: () => el.textContent = Math.round(o.v) }) });
+  });
+})();
+</script>
+</body>
+</html>
