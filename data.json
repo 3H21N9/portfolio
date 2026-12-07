@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "site": "https://3h21n9.github.io/portfolio/",
+    "updated": "2026-12-07",
+    "version": 1
+  },
+  "profile": {
+    "headline": "Etudiant en Bachelor Securite Informatique et Reseaux | Futur Pentester et Red Teamer",
+    "bio": "Passionne par la cybersecurite offensive, l administration reseau et la detection d intrusions. Actuellement en Bachelor Securite Informatique et Reseaux (ESTG), je concois des architectures resilientes et j explore les techniques de pentesting pour renforcer la securite des systemes d information.",
+    "github": "https://github.com/3H21N9",
+    "linkedin": "https://www.linkedin.com/in/mohamed-echchbani",
+    "ctf": "",
+    "cv": "cv_ECHCHBANI.pdf",
+    "email": "mohamedchbani2004@gmail.com"
+  },
+  "skills": {
+    "cyber": [
+      "Nmap",
+      "Suricata (IDS)",
+      "ELK Stack",
+      "Analyse de logs",
+      "ACLs",
+      "Port Security",
+      "CTF"
+    ],
+    "reseaux": [
+      "OSPF",
+      "eBGP",
+      "VLAN",
+      "Inter-VLAN",
+      "STP",
+      "NAT",
+      "Cisco Packet Tracer"
+    ],
+    "systemes": [
+      "Linux (Ubuntu Server)",
+      "VirtualBox",
+      "Zabbix"
+    ],
+    "dev": [
+      "Python",
+      "Flask",
+      "API REST",
+      "LaTeX"
+    ]
+  },
+  "projects": [
+    {
+      "id": "55dv63x",
+      "title": "Architecture operateur multi-AS (OSPF / eBGP)",
+      "category": "Reseaux",
+      "date": "2026-03",
+      "link": "",
+      "desc": "Backbone operateur interconnectant 4 systemes autonomes avec OSPF en interne, eBGP entre domaines, redistribution de routes et tests de basculement.",
+      "tags": [
+        "eBGP",
+        "OSPF",
+        "Cisco Packet Tracer",
+        "Failover"
+      ]
+    },
+    {
+      "id": "7apm7kk",
+      "title": "Supervision NOC Zabbix et Flask",
+      "category": "Developpement",
+      "date": "2026-05",
+      "link": "",
+      "desc": "Interface web NOC sur mesure connectee a l API JSON-RPC de Zabbix 7.0, avec deploiement Wi-Fi et videosurveillance IP.",
+      "tags": [
+        "Python",
+        "Flask",
+        "Zabbix API",
+        "MariaDB"
+      ]
+    },
+    {
+      "id": "zzmpo4t",
+      "title": "Pipeline IDS Suricata et ELK Stack",
+      "category": "Cybersecurite",
+      "date": "2026-04",
+      "link": "",
+      "desc": "Sonde Suricata sous Ubuntu 22.04 couplee a la stack ELK pour collecter, indexer et visualiser les alertes en temps reel.",
+      "tags": [
+        "Suricata",
+        "ELK Stack",
+        "SIEM",
+        "Ubuntu Server"
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "id": "t65ln2j",
+      "date": "2026 - 2027",
+      "title": "Bachelor Securite Informatique et Reseaux (DTB-SIR)",
+      "place": "ESTG, Guelmim",
+      "desc": ""
+    },
+    {
+      "id": "w1lnign",
+      "date": "2026",
+      "title": "Stagiaire Reseaux et Securite (stage de fin d etudes)",
+      "place": "OGOGTECH",
+      "desc": "Supervision Zabbix, dashboard NOC, deploiement Wi-Fi et cameras IP."
+    },
+    {
+      "id": "35rukxg",
+      "date": "2024 - 2026",
+      "title": "DUT Reseaux Informatiques et Securite",
+      "place": "ESTG, Guelmim",
+      "desc": ""
+    },
+    {
+      "id": "r3qu7x9",
+      "date": "2025",
+      "title": "Competitions CTF",
+      "place": "CyberDune",
+      "desc": "CTF Bootcamp et session NMAP."
+    }
+  ]
+}
